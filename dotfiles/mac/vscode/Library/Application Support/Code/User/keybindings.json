@@ -1,0 +1,11 @@
+// VS Code keyboard shortcuts (overrides the defaults)
+[
+    // Terminal: Option+Delete sends Esc+Del (delete previous word), like herdr's keys.json.
+    // VS Code's default sends Ctrl+W, which zsh understands but micro treats as "next split".
+    {
+        "key": "alt+backspace",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b\u007f" },
+        "when": "terminalFocus"
+    }
+]
