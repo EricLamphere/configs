@@ -139,6 +139,9 @@
     },
     "terminal.integrated.defaultProfile.osx": "zsh",
     "terminal.integrated.enablePersistentSessions": false,
+    "terminal.integrated.commandsToSkipShell": [
+        "-workbench.action.quickOpenView"
+    ],
     "python.terminal.activateEnvironment": false,
     "codeium.enableConfig": {
         "*": true
