@@ -1,9 +1,41 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+# ----------------- PROMPT -----------------
+# Prompt: "starship" (default, ~/.config/starship.toml) or "p10k" (~/.p10k.zsh).
+# Try the other one for a session with: PROMPT_ENGINE=p10k zsh
+export PROMPT_ENGINE=${PROMPT_ENGINE:-starship}
+
+# Stop the Oh My Zsh aws plugin (loaded later) from adding to the right prompt;
+# both prompts have their own AWS segment.
+SHOW_AWS_PROMPT=false
+
+# ZSH_THEME is the Oh My Zsh theme, loaded in the ZSH section below.
+# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+if [[ $PROMPT_ENGINE == p10k ]]; then
+	# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+	# Initialization code that may require console input (password prompts, [y/n]
+	# confirmations, etc.) must go above this block; everything else may go below.
+	p10k_instant_prompt="${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+	[[ -r $p10k_instant_prompt ]] && source "$p10k_instant_prompt"
+	unset p10k_instant_prompt
+
+	ZSH_THEME="powerlevel10k/powerlevel10k"
+
+	# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+	[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+
+	# don't show warning due to the catodo output at the end of this file
+	typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+else
+	ZSH_THEME=""  # starship draws the prompt
+
+	# To customize prompt, edit ~/.config/starship.toml
+	if command -v starship &> /dev/null; then
+		eval "$(starship init zsh)"
+	else
+		print -P "%F{yellow}starship not installed (brew install starship); using the default prompt%f"
+	fi
 fi
+
+# ----------------- PROMPT END -----------------
 
 
 ME=$(whoami)
@@ -44,14 +76,7 @@ export LESS="-FXR"
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/$ME/.oh-my-zsh"
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-
-ZSH_THEME="powerlevel10k/powerlevel10k"
-# ZSH_THEME="robbyrussell"
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+# ZSH_THEME is set in the PROMPT section at the top.
 
 # Comment out the following line to disable automatic update without prompting.
 DISABLE_UPDATE_PROMPT="true"
@@ -62,7 +87,7 @@ DISABLE_UPDATE_PROMPT="true"
 # Uncomment the following line to display red dots whilst waiting for completion.
 COMPLETION_WAITING_DOTS="true"
 
-# Which plugins would you like to load? Standard plugins at $ZSH/plugins/ Custom plugins at $ZSH_CUSTOM/plugins/. 
+# Which plugins would you like to load? Standard plugins at $ZSH/plugins/ Custom plugins at $ZSH_CUSTOM/plugins/.
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Find list of plugins here: https://github.com/ohmyzsh/ohmyzsh/wiki/plugins
 # Update plugins with `upgrade_oh_my_zsh`
@@ -108,16 +133,6 @@ bindkey '^[Z' redo                # Cmd+Shift+Z
 
 
 
-
-# ----------------- P10k -----------------
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# don't show warning due to cat message below
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
-# ----------------- P10k -----------------
 
 # print out todo list
 (( $+functions[catodo] )) && catodo

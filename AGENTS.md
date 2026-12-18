@@ -41,6 +41,7 @@ This is a personal dotfiles configuration management repository that uses GNU St
     │   ├── powerlevel10k/      # Powerlevel10k ZSH theme configuration
     │   ├── private/            # Template for machine-specific env vars
     │   ├── rstudio/            # RStudio IDE configuration
+    │   ├── starship/           # Starship prompt (default prompt)
     │   ├── stow/               # GNU Stow global ignore rules
     │   ├── vscode/             # Visual Studio Code settings
     │   ├── w3m/                # W3M terminal web browser
@@ -84,7 +85,7 @@ setup/setup --os windows
 - `REAL_DIRS` (`~/.config`, `~/.claude`, `~/.claude/skills`, `~/.config/micro`, `~/.config/herdr-app{,/layouts,/themes}`, `~/.w3m`, VS Code's `User` dir) are created as real directories before stowing so stow never folds them into links (which would make apps write runtime data into the repo). Add to this list when a package targets a folder an app writes into.
 - `--force` never deletes: it checks parent paths first (never follows a symlinked directory), treats correctly-pointing relative links as fine, and moves anything else (files, foreign or absolute links) to the backup folder after asking (or automatically with `--yes`).
 - Unknown options and unknown package names are errors. Each package is attempted; failures are summarised and give exit status 1.
-- `--doctor` reports unlinked/blocked files, `REAL_DIRS` that are links into the repo, broken or stow-ignored links into the repo, missing commands (`brew stow git micro mdcat gh`), missing Oh My Zsh/powerlevel10k/git-open/`~/.private-env`, and missing Brewfile packages.
+- `--doctor` reports unlinked/blocked files, `REAL_DIRS` that are links into the repo, broken or stow-ignored links into the repo, missing commands (`brew stow git micro mdcat starship gh`), missing Oh My Zsh/powerlevel10k/git-open/`~/.private-env`, and missing Brewfile packages.
 
 ### Configuration Documentation
 
@@ -138,7 +139,7 @@ Comprehensive documentation for AI agents working with this repository, includin
 
 **Key Features:**
 - Oh My Zsh integration
-- Powerlevel10k theme
+- Starship prompt (Powerlevel10k available via `PROMPT_ENGINE=p10k`)
 - Custom PATH configuration (Python, Positron)
 - Editor set to micro (VISUAL and EDITOR env vars)
 - Sources private environment file (~/.private-env)
@@ -151,11 +152,17 @@ Comprehensive documentation for AI agents working with this repository, includin
 - Completion waiting dots enabled
 - Automatic todo list display on shell start (catodo)
 
-#### `powerlevel10k/` - ZSH Theme
+#### `starship/` - Starship Prompt (Default Prompt)
+**Files:**
+- `.config/starship.toml` - Prompt config, modelled on the p10k classic layout (2 lines, `╭─`/`╰─` frame, dotted fill, dark segments with powerline separators, p10k colours)
+
+**Purpose:** Default shell prompt. `.zshrc` picks the prompt with `PROMPT_ENGINE` (`starship` by default, `p10k` to fall back: `PROMPT_ENGINE=p10k zsh`). `~/.config` is in `REAL_DIRS`, so only the file is linked. Preview changes without reloading: `STARSHIP_CONFIG=<file> starship prompt`.
+
+#### `powerlevel10k/` - ZSH Theme (Fallback Prompt)
 **Files:**
 - `.p10k.zsh` - Powerlevel10k theme configuration (86KB configuration)
 
-**Purpose:** Visual prompt customization for ZSH shell
+**Purpose:** Previous prompt, still used when `PROMPT_ENGINE=p10k`
 
 ### Version Control
 

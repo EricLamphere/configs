@@ -12,7 +12,8 @@
 brew "stow"                       # symlinks the dotfiles (setup/setup)
 brew "micro"                      # $EDITOR / $VISUAL
 brew "mdcat"                      # `catodo` prints the urgent todo list on shell start
-cask "font-meslo-lg-nerd-font"    # glyphs for the powerlevel10k prompt (pick it in iTerm2)
+brew "starship"                   # shell prompt (~/.config/starship.toml)
+cask "font-meslo-lg-nerd-font"    # glyphs for the starship/powerlevel10k prompt (pick it in iTerm2)
 
 ########################################
 ######## Apps

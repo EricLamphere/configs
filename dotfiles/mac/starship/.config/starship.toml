@@ -1,0 +1,148 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Starship prompt modelled on the old Powerlevel10k "classic" config
+# (dotfiles/mac/powerlevel10k/.p10k.zsh):
+#   ╭─ dir  git  $STAGE ·················  status  duration  …  time
+#   ╰─
+# Segments sit on a dark (236) background with angled powerline separators;
+# thin separators (244) split segments. Colours are xterm-256 numbers
+# copied from the p10k config. Needs a Nerd Font.
+#
+# Left side: each segment after `directory` starts with a thin separator.
+# Right side: each segment ends with a thin separator, except `time`,
+# which is always shown and closes the prompt.
+
+add_newline = true  # p10k "sparse": blank line between prompts
+
+format = """
+[╭─](fg:240)\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+${env_var.STAGE}\
+[ ](bg:236)[](fg:236)\
+$fill\
+[](fg:236)\
+$status\
+$cmd_duration\
+$jobs\
+$direnv\
+$python\
+$conda\
+$aws\
+$username\
+$hostname\
+$time
+[╰─](fg:240) """
+
+continuation_prompt = "[├─](fg:240) "
+
+[fill]
+symbol = "·"
+style = "fg:240"
+
+# ---------------------------------------------------------------- left
+
+[directory]
+format = "[ $path]($style)[$read_only]($read_only_style)"
+repo_root_format = "[ $before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)"
+style = "fg:31 bg:236"
+before_repo_root_style = "fg:31 bg:236"
+repo_root_style = "bold fg:39 bg:236"   # p10k "anchor" colour
+read_only = " "
+read_only_style = "fg:178 bg:236"
+truncate_to_repo = false
+truncation_length = 8
+truncation_symbol = "…/"
+fish_style_pwd_dir_length = 1          # shorten parent dirs, like truncate_to_unique
+
+[git_branch]
+format = "[  ](fg:244 bg:236)[$branch]($style)"
+style = "fg:76 bg:236"
+truncation_length = 32
+truncation_symbol = "…"
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "fg:196 bg:236"
+
+[git_status]
+format = "$conflicted$stashed$ahead_behind$staged$modified$untracked"
+conflicted = "[ ~$count](fg:196 bg:236)"
+stashed = "[ *$count](fg:76 bg:236)"
+ahead = "[ ⇡$count](fg:76 bg:236)"
+behind = "[ ⇣$count](fg:76 bg:236)"
+diverged = "[ ⇣$behind_count⇡$ahead_count](fg:76 bg:236)"
+staged = "[ +$count](fg:178 bg:236)"
+modified = "[ !$count](fg:178 bg:236)"
+untracked = "[ ?$count](fg:39 bg:236)"
+
+[env_var.STAGE]  # replaces the custom p10k `aws_env` segment
+variable = "STAGE"
+format = "[  ](fg:244 bg:236)[$env_value]($style)"
+style = "fg:208 bg:236"
+
+# ---------------------------------------------------------------- right
+
+[status]
+disabled = false
+format = "[ $symbol ](bg:236)[](fg:244 bg:236)"
+success_symbol = "[✔](fg:70 bg:236)"
+symbol = "[✘ $status](fg:160 bg:236)"
+not_executable_symbol = "[✘ $status](fg:160 bg:236)"
+not_found_symbol = "[✘ $status](fg:160 bg:236)"
+sigint_symbol = "[✘ INT](fg:160 bg:236)"
+signal_symbol = "[✘ $signal_name](fg:160 bg:236)"
+map_symbol = true
+
+[cmd_duration]
+min_time = 3_000
+format = "[ $duration ]($style)[](fg:244 bg:236)"
+style = "fg:248 bg:236"
+
+[jobs]
+format = "[ $symbol$number ]($style)[](fg:244 bg:236)"
+symbol = "⚙"
+number_threshold = 2
+style = "fg:37 bg:236"
+
+[direnv]
+disabled = false
+format = "[ $symbol$loaded ]($style)[](fg:244 bg:236)"
+symbol = "direnv "
+style = "fg:178 bg:236"
+
+[python]  # only when a virtualenv is active, like p10k's virtualenv segment
+format = "[ $symbol$virtualenv ]($style)[](fg:244 bg:236)"
+symbol = " "
+style = "fg:37 bg:236"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[conda]
+format = "[ $symbol$environment ]($style)[](fg:244 bg:236)"
+symbol = " "
+style = "fg:37 bg:236"
+ignore_base = true
+
+[aws]
+format = "[ $symbol$profile( $region) ]($style)[](fg:244 bg:236)"
+symbol = " "
+style = "fg:208 bg:236"
+
+[username]  # only shown for root or over ssh, like p10k's context
+format = "[ $user]($style)"
+style_user = "fg:180 bg:236"
+style_root = "fg:178 bg:236"
+
+[hostname]
+format = "[@$hostname ]($style)[](fg:244 bg:236)"
+style = "fg:180 bg:236"
+
+[time]
+disabled = false
+format = "[ $time ]($style)"
+time_format = "%H:%M:%S"
+style = "fg:66 bg:236"
