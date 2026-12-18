@@ -10,6 +10,7 @@
 	br = branch
 	st = status
 	sw = switch
+	swm = !git switch $(git defaultbranch)
 	swlr = !git switch $(git latestrelease)
 	ad = add -A
 	cm = commit -m
@@ -23,8 +24,13 @@
 	dif = diff --name-status
 	diffo = diff @{upstream}
 	difo = diffo --name-status
+	latestrelease = !sh ~/.on_load/git-latest-release.sh
+	lr = latestrelease
 	difflr = !git diff origin/$(git latestrelease)
 	diflr = difflr --name-status
+	defaultbranch = "!f() { if git show-ref --verify --quiet refs/remotes/origin/main; then echo main; elif git show-ref --verify --quiet refs/remotes/origin/master; then echo master; else echo main; fi; }; f"
+	diffm = !git diff origin/$(git defaultbranch)
+	difm = diffm --name-status
 	stash = stash --all
 	pruneremote = !echo "pruning remote" && git remote prune origin && :
 	pullnoreb = pull origin --no-rebase
@@ -38,8 +44,6 @@
 	pb = !git branch -D $1 && git remote prune origin && :
 	prunelocal = !sh ~/.on_load/git-prune-local.sh
 	cleanup = !git pruneremote && git prunelocal && :
-	latestrelease = !sh ~/.on_load/git-latest-release.sh
-	lr = latestrelease
 	currentbranch = !git rev-parse --abbrev-ref HEAD
 [column]
 	ui = auto
