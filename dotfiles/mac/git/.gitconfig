@@ -13,6 +13,7 @@
 	swlr = !git switch $(git latestrelease)
 	ad = add -A
 	cm = commit -m
+	acp = "!git ad && git cm \"$1\" && git push && :"
 	lg = log --graph --decorate --oneline --all
 	lb = branch -a --list
 	mybranches = !sh ~/.on_load/git-list-my-branches.sh

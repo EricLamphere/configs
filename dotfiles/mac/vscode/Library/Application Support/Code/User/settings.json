@@ -144,5 +144,7 @@
         "*": true
     },
     "altimate.onboardedMcpServer": true,
-    "dbt-formatter.upper": false
+    "dbt-formatter.upper": false,
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.hideOnboarding": true
 }

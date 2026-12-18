@@ -13,6 +13,7 @@ DOCTOR_COMMANDS=(
     "git|everything"
     "micro|\$EDITOR"
     "mdcat|catodo on shell start"
+    "starship|shell prompt"
     "gh|GitHub CLI"
 )
 
